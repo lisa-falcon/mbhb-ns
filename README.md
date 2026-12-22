@@ -1,18 +1,15 @@
 # mbhb-ns
 
-Nested sampling of massive black hole binaries in LISA. This is the code, and only the code, behind the nested
+Nested sampling of massive black hole binaries in LISA. This is the code behind the nested
 sampling posteriors in the [`lisa-falcon/mbhb-posteriors`](https://huggingface.co/datasets/lisa-falcon/mbhb-posteriors)
 dataset: the 100 simulated injections, the Radler event, and the two- and three-source events in which the signals
-overlap in time. Every other part of the development code has been removed, and the code that remains is unchanged,
-such that (on the same hardware and with the same settings) it gives bit-for-bit the same samples as the code that
-produced the published runs.
+overlap in time.
 
 The analysis works as follows: an FFT search over the merger time and the intrinsic parameters finds the peak of the
 likelihood, a relative binning of the likelihood is built around it (in single precision on the GPU), and
 differential-evolution nested sampling explores the posterior in coordinates adapted to the sky and polarisation
 degeneracies, with explicit moves between the reflected sky modes. The samples are then reweighted with the exact
-likelihood of the collaborator's processing chain (turn-on, Tukey window, band, whitening) in double precision. For
-several sources, the likelihood is that of the sum of the signals, the phases are marginalised jointly, and the
+likelihood. For several sources, the likelihood is that of the sum of the signals, the phases are marginalised jointly, and the
 sampler moves one source at a time (Gibbs blocks per source).
 
 ## Installation
@@ -69,11 +66,8 @@ above, and the settings that fixed them were:
 | 050 | `run_sbi_exact.py`, as above, and with `--s2 4096,1024,198` |
 | 078, 099 | `run_sbi_exact.py --s2 8192,1024,132` (078) or `--s2 8192,1024,198 --n-search 8` (099) |
 
-The six injections that were redrawn (002, 013, 061, 068, 080 and 095) were run under the names
-`injection_0XX_r6`, which sets their random keys: passing the same names (e.g. `--events injection_002_r6`) reproduces
-them, and the suffix is dropped when the data are loaded. The settings of every run are stored in its `json` file in
-the dataset. Some of the earlier injection runs were made with earlier versions of the same runner (before the
-re-centring of the binning and the float64 switch for light sources were added), so these reproduce statistically
+The settings of every run are stored in its `json` file in
+the dataset. Some of the earlier injection runs were made with earlier versions of the same runner, so these reproduce statistically
 rather than bit for bit.
 
 ## Layout
