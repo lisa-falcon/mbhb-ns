@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mbhb-ns"
+version = "0.0.1"
+description = "Nested sampling of massive black hole binaries in LISA: the code behind the NS posteriors of lisa-falcon/mbhb-posteriors"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "jax>=0.4",
+    "jax[cuda12]>=0.4; sys_platform == 'linux'",
+    # handley-lab fork: provides blackjax.nss, blackjax.ns.{adaptive,base,from_mcmc,utils},
+    # blackjax.mcmc.ss — none of which exist in PyPI blackjax. Exact rev in [tool.uv.sources].
+    "blackjax @ git+https://github.com/handley-lab/blackjax",
+    "rippleGW",
+    "gw_response",
+    "scipy",
+    "huggingface_hub",
+]
+
+[tool.uv.sources]
+# the fork of BlackJAX, and ripple and GW_response at the commits the published runs used
+blackjax = { git = "https://github.com/handley-lab/blackjax", rev = "ef45acd2f2fa0cca15adbdcd3ff7cb3a98987cb5" }
+rippleGW = { git = "https://github.com/GW-JAX-Team/ripple", rev = "aff5ec8bd158c952c10812b4c188e28afaf7f27e" }
+gw_response = { git = "https://github.com/Mauropieroni/GW_response", rev = "9f179a96d1cad9f4d3667da704d28aa0bf967316" }
+
+[tool.setuptools]
+packages = ["mbhb_ns", "mbhb_sbi"]
+
